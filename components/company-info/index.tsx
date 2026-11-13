@@ -12,6 +12,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ErrorText } from '@/components/shared/error-text';
+import {BookingPolicyEditor} from '@/components/booking-policy';
 import { EditCompanyDialog } from '@/components/edit-company-dialog';
 import { ConfirmDeleteButton } from '@/components/shared/confirm-delete-button';
 import { SocialLinks } from '@/components/social-links';
@@ -102,6 +103,7 @@ export const CompanyInfo = ({ companyId }: CompanyInfoProps) => {
           )}
         </CardContent>
       </Card>
+      <BookingPolicyEditor companyId={companyId}/>
     </div>
   );
 };
