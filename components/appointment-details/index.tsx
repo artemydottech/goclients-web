@@ -31,6 +31,7 @@ import {
   STATUS_LABELS,
   STATUS_STYLES,
 } from '@/utils/appointments';
+import {PaymentLedgerPanel} from './payment-ledger';
 import { AppointmentHistory } from './appointment-history';
 import { AppointmentNote } from './appointment-note';
 import { AppointmentStatusActions } from './appointment-status-actions';
@@ -139,6 +140,7 @@ export const AppointmentDetails = ({
               comment={appointment.comment}
             />
 
+            <PaymentLedgerPanel id={appointment.id} timezone={timezone} canPay={appointment.status!=='cancelled'&&appointment.status!=='no_show'}/>
             <AppointmentHistory id={appointment.id} timezone={timezone} />
             <div className="flex items-end justify-between gap-4">
               <div className="space-y-2">
