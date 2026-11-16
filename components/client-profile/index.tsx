@@ -5,8 +5,8 @@ import { LuArrowLeft, LuMail, LuPhone } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ErrorText } from '@/components/shared/error-text';
-import {MergeClientDialog} from '@/components/merge-client-dialog';
-import {ClientMergeHistory} from '@/components/client-merge-history';
+import { MergeClientDialog } from '@/components/merge-client-dialog';
+import { ClientMergeHistory } from '@/components/client-merge-history';
 import { ClientTags } from '@/components/client-tags';
 import { EditClientDialog } from '@/components/edit-client-dialog';
 import { ConfirmDeleteButton } from '@/components/shared/confirm-delete-button';
@@ -61,7 +61,7 @@ export const ClientProfile = ({ companyId, clientId }: ClientProfileProps) => {
             </p>
           )}
         </div>
-        <MergeClientDialog companyId={companyId} clientId={clientId}/>
+        <MergeClientDialog companyId={companyId} clientId={clientId} />
         <EditClientDialog client={client} />
         <ConfirmDeleteButton
           title={`Удалить клиента ${client.name}?`}
@@ -73,7 +73,7 @@ export const ClientProfile = ({ companyId, clientId }: ClientProfileProps) => {
         />
       </div>
       <ClientTags clientId={clientId} />
-      <ClientMergeHistory clientId={clientId}/>
+      <ClientMergeHistory clientId={clientId} />
     </div>
   );
 };
