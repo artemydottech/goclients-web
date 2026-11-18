@@ -18,3 +18,19 @@ it("client-form rejects name above emoji limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
 });
+
+it("client-form accepts name at cyrillic limit", () => {
+  const input = { ...valid, name: "я".repeat(200) };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.name).toEqual("я".repeat(200));
+});
+
+it("client-form rejects name above cyrillic limit", () => {
+  const input = { ...valid, name: "я".repeat(201) };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
+});
