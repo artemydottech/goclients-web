@@ -106,3 +106,11 @@ it("client-form rejects numeric comment", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['comment'] })]));
 });
+
+it("client-form handles unicode blank comment", () => {
+  const input = { ...valid, comment: " \t" };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.comment).toEqual("");
+});
