@@ -1,0 +1,20 @@
+import { expect, it } from 'vitest';
+import { clientFormSchema } from './client-form.validation';
+
+const valid = {"name": "Anna", "phone": "79001234567", "email": "", "comment": ""};
+
+it("client-form accepts name at emoji limit", () => {
+  const input = { ...valid, name: "😀".repeat(200) };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.name).toEqual("😀".repeat(200));
+});
+
+it("client-form rejects name above emoji limit", () => {
+  const input = { ...valid, name: "😀".repeat(201) };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
+});
