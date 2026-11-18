@@ -146,3 +146,19 @@ it("client-form rejects sixteen digit phone", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['phone'] })]));
 });
+
+it("client-form rejects fullwidth phone digits", () => {
+  const input = { ...valid, phone: "１２３４５６７８９０" };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['phone'] })]));
+});
+
+it("client-form rejects arabic indic phone digits", () => {
+  const input = { ...valid, phone: "١٢٣٤٥٦٧٨٩٠" };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['phone'] })]));
+});
