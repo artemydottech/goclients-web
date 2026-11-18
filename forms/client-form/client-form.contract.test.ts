@@ -34,3 +34,19 @@ it("client-form rejects name above cyrillic limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
 });
+
+it("client-form rejects null name", () => {
+  const input = { ...valid, name: null };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
+});
+
+it("client-form rejects numeric name", () => {
+  const input = { ...valid, name: 123 };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
+});
