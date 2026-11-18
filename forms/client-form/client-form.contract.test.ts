@@ -90,3 +90,19 @@ it("client-form rejects comment above cyrillic limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['comment'] })]));
 });
+
+it("client-form rejects null comment", () => {
+  const input = { ...valid, comment: null };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['comment'] })]));
+});
+
+it("client-form rejects numeric comment", () => {
+  const input = { ...valid, comment: 123 };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['comment'] })]));
+});
