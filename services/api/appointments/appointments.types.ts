@@ -5,6 +5,8 @@ export interface GetAppointmentsParams {
   employee_id?: number;
   from?: string;
   to?: string;
+  limit?: number;
+  offset?: number;
 }
 
 export interface CreateAppointmentRequest {
@@ -32,6 +34,4 @@ export interface AppointmentSearchParams extends GetAppointmentsParams {
   company_id: number;
   service_id?: number;
   status?: AppointmentStatus;
-  limit?: number;
-  offset?: number;
 }
