@@ -210,3 +210,11 @@ it("client-form rejects incomplete email", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['email'] })]));
 });
+
+it("client-form rejects multiple emails", () => {
+  const input = { ...valid, email: "a@example.com,b@example.com" };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['email'] })]));
+});
