@@ -226,3 +226,11 @@ it("client-form trims plus alias email", () => {
   if (!result.success) throw result.error;
   expect(result.data.email).toEqual("a+booking@example.com");
 });
+
+it("client-form accepts absent optional email", () => {
+  const input = { ...valid, email: "" };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.email).toEqual("");
+});
