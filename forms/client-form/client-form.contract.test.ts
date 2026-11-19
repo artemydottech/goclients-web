@@ -234,3 +234,11 @@ it("client-form accepts absent optional email", () => {
   if (!result.success) throw result.error;
   expect(result.data.email).toEqual("");
 });
+
+it("client-form rejects null email", () => {
+  const input = { ...valid, email: null };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['email'] })]));
+});
