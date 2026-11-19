@@ -170,3 +170,11 @@ it("client-form accepts formatted phone", () => {
   if (!result.success) throw result.error;
   expect(result.data.phone).toEqual("+7 (900) 123-45-67");
 });
+
+it("client-form rejects null phone", () => {
+  const input = { ...valid, phone: null };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['phone'] })]));
+});
