@@ -194,3 +194,19 @@ it("client-form rejects empty phone", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['phone'] })]));
 });
+
+it("client-form rejects display name email", () => {
+  const input = { ...valid, email: "Anna <a@example.com>" };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['email'] })]));
+});
+
+it("client-form rejects incomplete email", () => {
+  const input = { ...valid, email: "a@" };
+  const result = clientFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['email'] })]));
+});
