@@ -82,3 +82,11 @@ it("booking-contacts-form accepts comment at cyrillic limit", () => {
   if (!result.success) throw result.error;
   expect(result.data.comment).toEqual("я".repeat(1000));
 });
+
+it("booking-contacts-form rejects comment above cyrillic limit", () => {
+  const input = { ...valid, comment: "я".repeat(1001) };
+  const result = bookingContactsFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['comment'] })]));
+});
