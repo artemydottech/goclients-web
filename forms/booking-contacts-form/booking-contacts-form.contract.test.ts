@@ -66,3 +66,11 @@ it("booking-contacts-form accepts comment at emoji limit", () => {
   if (!result.success) throw result.error;
   expect(result.data.comment).toEqual("😀".repeat(1000));
 });
+
+it("booking-contacts-form rejects comment above emoji limit", () => {
+  const input = { ...valid, comment: "😀".repeat(1001) };
+  const result = bookingContactsFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['comment'] })]));
+});
