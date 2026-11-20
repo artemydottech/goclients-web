@@ -98,3 +98,11 @@ it("booking-contacts-form rejects null comment", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['comment'] })]));
 });
+
+it("booking-contacts-form rejects numeric comment", () => {
+  const input = { ...valid, comment: 123 };
+  const result = bookingContactsFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['comment'] })]));
+});
