@@ -34,3 +34,11 @@ it("booking-contacts-form rejects name above cyrillic limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
 });
+
+it("booking-contacts-form rejects null name", () => {
+  const input = { ...valid, name: null };
+  const result = bookingContactsFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
+});
