@@ -122,3 +122,11 @@ it("booking-contacts-form accepts ten digit phone", () => {
   if (!result.success) throw result.error;
   expect(result.data.phone).toEqual("1234567890");
 });
+
+it("booking-contacts-form accepts fifteen digit phone", () => {
+  const input = { ...valid, phone: "123456789012345" };
+  const result = bookingContactsFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.phone).toEqual("123456789012345");
+});
