@@ -146,3 +146,11 @@ it("booking-contacts-form rejects sixteen digit phone", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['phone'] })]));
 });
+
+it("booking-contacts-form rejects fullwidth phone digits", () => {
+  const input = { ...valid, phone: "１２３４５６７８９０" };
+  const result = bookingContactsFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['phone'] })]));
+});
