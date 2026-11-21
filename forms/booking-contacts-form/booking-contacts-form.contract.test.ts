@@ -114,3 +114,11 @@ it("booking-contacts-form handles unicode blank comment", () => {
   if (!result.success) throw result.error;
   expect(result.data.comment).toEqual("");
 });
+
+it("booking-contacts-form accepts ten digit phone", () => {
+  const input = { ...valid, phone: "1234567890" };
+  const result = bookingContactsFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.phone).toEqual("1234567890");
+});
