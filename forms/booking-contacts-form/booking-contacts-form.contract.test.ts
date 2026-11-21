@@ -162,3 +162,11 @@ it("booking-contacts-form rejects arabic indic phone digits", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['phone'] })]));
 });
+
+it("booking-contacts-form accepts formatted phone", () => {
+  const input = { ...valid, phone: "+7 (900) 123-45-67" };
+  const result = bookingContactsFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.phone).toEqual("+7 (900) 123-45-67");
+});
