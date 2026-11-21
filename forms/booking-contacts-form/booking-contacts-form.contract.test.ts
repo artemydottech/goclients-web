@@ -186,3 +186,11 @@ it("booking-contacts-form rejects numeric phone", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['phone'] })]));
 });
+
+it("booking-contacts-form rejects empty phone", () => {
+  const input = { ...valid, phone: "" };
+  const result = bookingContactsFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['phone'] })]));
+});
