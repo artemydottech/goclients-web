@@ -74,3 +74,11 @@ it("employee-form rejects surname above emoji limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['surname'] })]));
 });
+
+it("employee-form accepts surname at cyrillic limit", () => {
+  const input = { ...valid, surname: "я".repeat(200) };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.surname).toEqual("я".repeat(200));
+});
