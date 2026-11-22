@@ -58,3 +58,11 @@ it("employee-form handles unicode blank name", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
 });
+
+it("employee-form accepts surname at emoji limit", () => {
+  const input = { ...valid, surname: "😀".repeat(200) };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.surname).toEqual("😀".repeat(200));
+});
