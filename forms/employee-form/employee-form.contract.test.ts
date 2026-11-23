@@ -82,3 +82,11 @@ it("employee-form accepts surname at cyrillic limit", () => {
   if (!result.success) throw result.error;
   expect(result.data.surname).toEqual("я".repeat(200));
 });
+
+it("employee-form rejects surname above cyrillic limit", () => {
+  const input = { ...valid, surname: "я".repeat(201) };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['surname'] })]));
+});
