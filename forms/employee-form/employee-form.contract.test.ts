@@ -98,3 +98,11 @@ it("employee-form rejects null surname", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['surname'] })]));
 });
+
+it("employee-form rejects numeric surname", () => {
+  const input = { ...valid, surname: 123 };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['surname'] })]));
+});
