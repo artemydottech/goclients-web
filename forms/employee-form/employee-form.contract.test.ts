@@ -90,3 +90,11 @@ it("employee-form rejects surname above cyrillic limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['surname'] })]));
 });
+
+it("employee-form rejects null surname", () => {
+  const input = { ...valid, surname: null };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['surname'] })]));
+});
