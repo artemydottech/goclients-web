@@ -194,3 +194,11 @@ it("employee-form rejects relative URL avatar", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['avatar'] })]));
 });
+
+it("employee-form rejects protocol relative URL avatar", () => {
+  const input = { ...valid, avatar: "//example.com/a" };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['avatar'] })]));
+});
