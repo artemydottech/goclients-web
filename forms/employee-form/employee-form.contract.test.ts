@@ -178,3 +178,11 @@ it("employee-form accepts https URL avatar", () => {
   if (!result.success) throw result.error;
   expect(result.data.avatar).toEqual("https://example.com/a?q=1#b");
 });
+
+it("employee-form accepts http URL avatar", () => {
+  const input = { ...valid, avatar: "http://example.com" };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.avatar).toEqual("http://example.com");
+});
