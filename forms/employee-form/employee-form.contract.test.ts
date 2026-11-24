@@ -138,3 +138,11 @@ it("employee-form accepts position at cyrillic limit", () => {
   if (!result.success) throw result.error;
   expect(result.data.position).toEqual("я".repeat(500));
 });
+
+it("employee-form rejects position above cyrillic limit", () => {
+  const input = { ...valid, position: "я".repeat(501) };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['position'] })]));
+});
