@@ -130,3 +130,11 @@ it("employee-form rejects position above emoji limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['position'] })]));
 });
+
+it("employee-form accepts position at cyrillic limit", () => {
+  const input = { ...valid, position: "я".repeat(500) };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.position).toEqual("я".repeat(500));
+});
