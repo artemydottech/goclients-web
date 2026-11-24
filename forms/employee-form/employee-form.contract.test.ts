@@ -170,3 +170,11 @@ it("employee-form handles unicode blank position", () => {
   if (!result.success) throw result.error;
   expect(result.data.position).toEqual("");
 });
+
+it("employee-form accepts https URL avatar", () => {
+  const input = { ...valid, avatar: "https://example.com/a?q=1#b" };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.avatar).toEqual("https://example.com/a?q=1#b");
+});
