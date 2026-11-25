@@ -234,3 +234,11 @@ it("employee-form accepts empty URL avatar", () => {
   if (!result.success) throw result.error;
   expect(result.data.avatar).toEqual("");
 });
+
+it("employee-form rejects null URL avatar", () => {
+  const input = { ...valid, avatar: null };
+  const result = employeeFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['avatar'] })]));
+});
