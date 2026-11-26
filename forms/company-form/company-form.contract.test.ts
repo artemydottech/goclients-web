@@ -74,3 +74,11 @@ it("company-form rejects address above emoji limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['address'] })]));
 });
+
+it("company-form accepts address at cyrillic limit", () => {
+  const input = { ...valid, address: "я".repeat(500) };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.address).toEqual("я".repeat(500));
+});
