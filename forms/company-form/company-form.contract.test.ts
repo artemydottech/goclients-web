@@ -90,3 +90,11 @@ it("company-form rejects address above cyrillic limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['address'] })]));
 });
+
+it("company-form rejects null address", () => {
+  const input = { ...valid, address: null };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['address'] })]));
+});
