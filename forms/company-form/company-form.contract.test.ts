@@ -178,3 +178,11 @@ it("company-form accepts telegram at emoji limit", () => {
   if (!result.success) throw result.error;
   expect(result.data.telegram).toEqual("😀".repeat(500));
 });
+
+it("company-form rejects telegram above emoji limit", () => {
+  const input = { ...valid, telegram: "😀".repeat(501) };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['telegram'] })]));
+});
