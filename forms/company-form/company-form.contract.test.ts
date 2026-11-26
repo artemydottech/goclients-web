@@ -82,3 +82,11 @@ it("company-form accepts address at cyrillic limit", () => {
   if (!result.success) throw result.error;
   expect(result.data.address).toEqual("я".repeat(500));
 });
+
+it("company-form rejects address above cyrillic limit", () => {
+  const input = { ...valid, address: "я".repeat(501) };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['address'] })]));
+});
