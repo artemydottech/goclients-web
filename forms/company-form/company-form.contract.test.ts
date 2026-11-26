@@ -114,3 +114,11 @@ it("company-form handles unicode blank address", () => {
   if (!result.success) throw result.error;
   expect(result.data.address).toEqual("");
 });
+
+it("company-form accepts schedule at emoji limit", () => {
+  const input = { ...valid, schedule: "😀".repeat(1000) };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.schedule).toEqual("😀".repeat(1000));
+});
