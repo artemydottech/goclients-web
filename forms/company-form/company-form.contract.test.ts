@@ -170,3 +170,11 @@ it("company-form handles unicode blank schedule", () => {
   if (!result.success) throw result.error;
   expect(result.data.schedule).toEqual("");
 });
+
+it("company-form accepts telegram at emoji limit", () => {
+  const input = { ...valid, telegram: "😀".repeat(500) };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.telegram).toEqual("😀".repeat(500));
+});
