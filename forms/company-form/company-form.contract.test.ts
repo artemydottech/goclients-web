@@ -138,3 +138,11 @@ it("company-form accepts schedule at cyrillic limit", () => {
   if (!result.success) throw result.error;
   expect(result.data.schedule).toEqual("я".repeat(1000));
 });
+
+it("company-form rejects schedule above cyrillic limit", () => {
+  const input = { ...valid, schedule: "я".repeat(1001) };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['schedule'] })]));
+});
