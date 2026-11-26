@@ -154,3 +154,11 @@ it("company-form rejects null schedule", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['schedule'] })]));
 });
+
+it("company-form rejects numeric schedule", () => {
+  const input = { ...valid, schedule: 123 };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['schedule'] })]));
+});
