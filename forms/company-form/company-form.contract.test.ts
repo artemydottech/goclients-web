@@ -282,3 +282,11 @@ it("company-form handles unicode blank vk", () => {
   if (!result.success) throw result.error;
   expect(result.data.vk).toEqual("");
 });
+
+it("company-form accepts whatsapp at emoji limit", () => {
+  const input = { ...valid, whatsapp: "😀".repeat(500) };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.whatsapp).toEqual("😀".repeat(500));
+});
