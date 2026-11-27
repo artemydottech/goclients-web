@@ -258,3 +258,11 @@ it("company-form rejects vk above cyrillic limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['vk'] })]));
 });
+
+it("company-form rejects null vk", () => {
+  const input = { ...valid, vk: null };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['vk'] })]));
+});
