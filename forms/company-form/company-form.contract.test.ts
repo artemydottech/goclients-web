@@ -266,3 +266,11 @@ it("company-form rejects null vk", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['vk'] })]));
 });
+
+it("company-form rejects numeric vk", () => {
+  const input = { ...valid, vk: 123 };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['vk'] })]));
+});
