@@ -226,3 +226,11 @@ it("company-form handles unicode blank telegram", () => {
   if (!result.success) throw result.error;
   expect(result.data.telegram).toEqual("");
 });
+
+it("company-form accepts vk at emoji limit", () => {
+  const input = { ...valid, vk: "😀".repeat(500) };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.vk).toEqual("😀".repeat(500));
+});
