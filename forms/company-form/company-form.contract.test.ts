@@ -242,3 +242,11 @@ it("company-form rejects vk above emoji limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['vk'] })]));
 });
+
+it("company-form accepts vk at cyrillic limit", () => {
+  const input = { ...valid, vk: "я".repeat(500) };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.vk).toEqual("я".repeat(500));
+});
