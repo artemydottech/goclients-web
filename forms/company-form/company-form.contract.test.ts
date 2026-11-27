@@ -218,3 +218,11 @@ it("company-form rejects numeric telegram", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['telegram'] })]));
 });
+
+it("company-form handles unicode blank telegram", () => {
+  const input = { ...valid, telegram: " \t" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.telegram).toEqual("");
+});
