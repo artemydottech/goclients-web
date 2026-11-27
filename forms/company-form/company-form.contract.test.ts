@@ -210,3 +210,11 @@ it("company-form rejects null telegram", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['telegram'] })]));
 });
+
+it("company-form rejects numeric telegram", () => {
+  const input = { ...valid, telegram: 123 };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['telegram'] })]));
+});
