@@ -386,3 +386,11 @@ it("company-form rejects data URL site", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['site'] })]));
 });
+
+it("company-form rejects ftp URL site", () => {
+  const input = { ...valid, site: "ftp://example.com" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['site'] })]));
+});
