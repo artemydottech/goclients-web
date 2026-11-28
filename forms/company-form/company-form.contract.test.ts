@@ -322,3 +322,11 @@ it("company-form rejects null whatsapp", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['whatsapp'] })]));
 });
+
+it("company-form rejects numeric whatsapp", () => {
+  const input = { ...valid, whatsapp: 123 };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['whatsapp'] })]));
+});
