@@ -378,3 +378,11 @@ it("company-form rejects javascript URL site", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['site'] })]));
 });
+
+it("company-form rejects data URL site", () => {
+  const input = { ...valid, site: "data:image/png;base64,abc" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['site'] })]));
+});
