@@ -370,3 +370,11 @@ it("company-form rejects protocol relative URL site", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['site'] })]));
 });
+
+it("company-form rejects javascript URL site", () => {
+  const input = { ...valid, site: "javascript:alert(1)" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['site'] })]));
+});
