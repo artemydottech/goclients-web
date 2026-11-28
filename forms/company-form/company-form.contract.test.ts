@@ -338,3 +338,11 @@ it("company-form handles unicode blank whatsapp", () => {
   if (!result.success) throw result.error;
   expect(result.data.whatsapp).toEqual("");
 });
+
+it("company-form accepts https URL site", () => {
+  const input = { ...valid, site: "https://example.com/a?q=1#b" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.site).toEqual("https://example.com/a?q=1#b");
+});
