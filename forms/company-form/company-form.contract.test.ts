@@ -354,3 +354,11 @@ it("company-form accepts http URL site", () => {
   if (!result.success) throw result.error;
   expect(result.data.site).toEqual("http://example.com");
 });
+
+it("company-form rejects relative URL site", () => {
+  const input = { ...valid, site: "/relative" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['site'] })]));
+});
