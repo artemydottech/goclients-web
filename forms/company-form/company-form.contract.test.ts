@@ -346,3 +346,11 @@ it("company-form accepts https URL site", () => {
   if (!result.success) throw result.error;
   expect(result.data.site).toEqual("https://example.com/a?q=1#b");
 });
+
+it("company-form accepts http URL site", () => {
+  const input = { ...valid, site: "http://example.com" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.site).toEqual("http://example.com");
+});
