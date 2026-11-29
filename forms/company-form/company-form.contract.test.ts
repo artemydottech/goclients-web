@@ -426,3 +426,11 @@ it("company-form accepts http URL logo", () => {
   if (!result.success) throw result.error;
   expect(result.data.logo).toEqual("http://example.com");
 });
+
+it("company-form rejects relative URL logo", () => {
+  const input = { ...valid, logo: "/relative" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['logo'] })]));
+});
