@@ -474,3 +474,11 @@ it("company-form accepts empty URL logo", () => {
   if (!result.success) throw result.error;
   expect(result.data.logo).toEqual("");
 });
+
+it("company-form rejects null URL logo", () => {
+  const input = { ...valid, logo: null };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['logo'] })]));
+});
