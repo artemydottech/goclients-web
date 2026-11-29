@@ -410,3 +410,11 @@ it("company-form rejects null URL site", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['site'] })]));
 });
+
+it("company-form accepts https URL logo", () => {
+  const input = { ...valid, logo: "https://example.com/a?q=1#b" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.logo).toEqual("https://example.com/a?q=1#b");
+});
