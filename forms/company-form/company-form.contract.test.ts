@@ -418,3 +418,11 @@ it("company-form accepts https URL logo", () => {
   if (!result.success) throw result.error;
   expect(result.data.logo).toEqual("https://example.com/a?q=1#b");
 });
+
+it("company-form accepts http URL logo", () => {
+  const input = { ...valid, logo: "http://example.com" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.logo).toEqual("http://example.com");
+});
