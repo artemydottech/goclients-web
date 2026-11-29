@@ -402,3 +402,11 @@ it("company-form accepts empty URL site", () => {
   if (!result.success) throw result.error;
   expect(result.data.site).toEqual("");
 });
+
+it("company-form rejects null URL site", () => {
+  const input = { ...valid, site: null };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['site'] })]));
+});
