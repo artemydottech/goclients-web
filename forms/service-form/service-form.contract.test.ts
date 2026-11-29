@@ -26,3 +26,11 @@ it("service-form accepts name at cyrillic limit", () => {
   if (!result.success) throw result.error;
   expect(result.data.name).toEqual("я".repeat(200));
 });
+
+it("service-form rejects name above cyrillic limit", () => {
+  const input = { ...valid, name: "я".repeat(201) };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
+});
