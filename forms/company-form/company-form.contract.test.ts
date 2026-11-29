@@ -466,3 +466,11 @@ it("company-form rejects ftp URL logo", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['logo'] })]));
 });
+
+it("company-form accepts empty URL logo", () => {
+  const input = { ...valid, logo: "" };
+  const result = companyFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.logo).toEqual("");
+});
