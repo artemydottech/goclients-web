@@ -50,3 +50,11 @@ it("service-form rejects numeric name", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
 });
+
+it("service-form handles unicode blank name", () => {
+  const input = { ...valid, name: " \t" };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['name'] })]));
+});
