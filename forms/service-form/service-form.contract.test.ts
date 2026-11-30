@@ -74,3 +74,11 @@ it("service-form rejects description above emoji limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['description'] })]));
 });
+
+it("service-form accepts description at cyrillic limit", () => {
+  const input = { ...valid, description: "я".repeat(500) };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.description).toEqual("я".repeat(500));
+});
