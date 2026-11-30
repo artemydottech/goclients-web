@@ -114,3 +114,11 @@ it("service-form handles unicode blank description", () => {
   if (!result.success) throw result.error;
   expect(result.data.description).toEqual("");
 });
+
+it("service-form accepts one minute duration", () => {
+  const input = { ...valid, duration: 1 };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.duration).toEqual(1);
+});
