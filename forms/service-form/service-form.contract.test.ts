@@ -90,3 +90,11 @@ it("service-form rejects description above cyrillic limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['description'] })]));
 });
+
+it("service-form rejects null description", () => {
+  const input = { ...valid, description: null };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['description'] })]));
+});
