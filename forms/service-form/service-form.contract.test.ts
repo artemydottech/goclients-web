@@ -106,3 +106,11 @@ it("service-form rejects numeric description", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['description'] })]));
 });
+
+it("service-form handles unicode blank description", () => {
+  const input = { ...valid, description: " \t" };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.description).toEqual("");
+});
