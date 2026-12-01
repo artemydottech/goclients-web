@@ -178,3 +178,11 @@ it("service-form rejects null duration", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['duration'] })]));
 });
+
+it("service-form accepts free price", () => {
+  const input = { ...valid, price: 0 };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.price).toEqual(0);
+});
