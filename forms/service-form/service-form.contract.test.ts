@@ -194,3 +194,11 @@ it("service-form accepts one kopek price", () => {
   if (!result.success) throw result.error;
   expect(result.data.price).toEqual(0.01);
 });
+
+it("service-form rejects negative price", () => {
+  const input = { ...valid, price: -0.01 };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['price'] })]));
+});
