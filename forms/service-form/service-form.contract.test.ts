@@ -122,3 +122,11 @@ it("service-form accepts one minute duration", () => {
   if (!result.success) throw result.error;
   expect(result.data.duration).toEqual(1);
 });
+
+it("service-form accepts one day duration", () => {
+  const input = { ...valid, duration: 1440 };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.duration).toEqual(1440);
+});
