@@ -186,3 +186,11 @@ it("service-form accepts free price", () => {
   if (!result.success) throw result.error;
   expect(result.data.price).toEqual(0);
 });
+
+it("service-form accepts one kopek price", () => {
+  const input = { ...valid, price: 0.01 };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.price).toEqual(0.01);
+});
