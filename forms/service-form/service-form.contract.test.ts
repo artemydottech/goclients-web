@@ -138,3 +138,11 @@ it("service-form rejects above one day duration", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['duration'] })]));
 });
+
+it("service-form rejects zero duration", () => {
+  const input = { ...valid, duration: 0 };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['duration'] })]));
+});
