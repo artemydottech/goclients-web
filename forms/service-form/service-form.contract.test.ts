@@ -210,3 +210,11 @@ it("service-form rejects string price", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['price'] })]));
 });
+
+it("service-form rejects null price", () => {
+  const input = { ...valid, price: null };
+  const result = serviceFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['price'] })]));
+});
