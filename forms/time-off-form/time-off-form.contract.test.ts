@@ -66,3 +66,11 @@ it("time-off-form accepts leap day start", () => {
   if (!result.success) throw result.error;
   expect(result.data.starts_on).toEqual("2028-02-29");
 });
+
+it("time-off-form rejects non leap February", () => {
+  const input = { ...valid, starts_on: "2027-02-29" };
+  const result = timeOffFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['starts_on'] })]));
+});
