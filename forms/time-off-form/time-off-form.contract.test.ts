@@ -10,3 +10,11 @@ it("time-off-form accepts reason at emoji limit", () => {
   if (!result.success) throw result.error;
   expect(result.data.reason).toEqual("😀".repeat(200));
 });
+
+it("time-off-form rejects reason above emoji limit", () => {
+  const input = { ...valid, reason: "😀".repeat(201) };
+  const result = timeOffFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['reason'] })]));
+});
