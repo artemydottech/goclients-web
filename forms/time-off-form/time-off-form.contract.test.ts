@@ -34,3 +34,11 @@ it("time-off-form rejects reason above cyrillic limit", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['reason'] })]));
 });
+
+it("time-off-form rejects null reason", () => {
+  const input = { ...valid, reason: null };
+  const result = timeOffFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['reason'] })]));
+});
