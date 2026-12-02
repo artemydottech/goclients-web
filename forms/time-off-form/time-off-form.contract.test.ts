@@ -98,3 +98,11 @@ it("time-off-form rejects zero day", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['starts_on'] })]));
 });
+
+it("time-off-form rejects reversed interval", () => {
+  const input = { ...valid, ends_on: "2026-01-01" };
+  const result = timeOffFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['ends_on'] })]));
+});
