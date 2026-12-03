@@ -1,0 +1,12 @@
+import { expect, it } from 'vitest';
+import { appointmentFormSchema } from './appointment-form.validation';
+
+const valid = {"client_id": 1, "employee_id": 1, "service_id": 1, "date": "2030-01-01", "starts_at": "2030-01-01T10:00:00Z", "comment": "", "isConfirmed": false};
+
+it("appointment-form accepts comment at emoji limit", () => {
+  const input = { ...valid, comment: "😀".repeat(1000) };
+  const result = appointmentFormSchema.safeParse(input);
+  expect(result.success).toBe(true);
+  if (!result.success) throw result.error;
+  expect(result.data.comment).toEqual("😀".repeat(1000));
+});
