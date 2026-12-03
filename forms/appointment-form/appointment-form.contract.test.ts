@@ -82,3 +82,11 @@ it("appointment-form rejects fractional client_id", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['client_id'] })]));
 });
+
+it("appointment-form rejects string client_id", () => {
+  const input = { ...valid, client_id: "1" };
+  const result = appointmentFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['client_id'] })]));
+});
