@@ -98,3 +98,11 @@ it("appointment-form rejects null client_id", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['client_id'] })]));
 });
+
+it("appointment-form rejects zero employee_id", () => {
+  const input = { ...valid, employee_id: 0 };
+  const result = appointmentFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['employee_id'] })]));
+});
