@@ -114,3 +114,11 @@ it("time-off-form accepts same day interval", () => {
   if (!result.success) throw result.error;
   expect(result.data.ends_on).toEqual("2030-01-01");
 });
+
+it("time-off-form rejects unpadded month", () => {
+  const input = { ...valid, starts_on: "2026-1-01" };
+  const result = timeOffFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['starts_on'] })]));
+});
