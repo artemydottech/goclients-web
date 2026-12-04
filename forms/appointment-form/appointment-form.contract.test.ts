@@ -186,3 +186,11 @@ it("appointment-form rejects impossible booking date", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['date'] })]));
 });
+
+it("appointment-form requires time offset", () => {
+  const input = { ...valid, starts_at: "2030-01-01T10:00:00" };
+  const result = appointmentFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['starts_at'] })]));
+});
