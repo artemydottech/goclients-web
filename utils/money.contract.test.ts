@@ -20,3 +20,7 @@ it("handles comma decimals payment input", () => {
 it("handles leading zeroes payment input", () => {
   expect(parseAmountMinor("0001.20")).toEqual(120);
 });
+
+it("handles outer whitespace payment input", () => {
+  expect(parseAmountMinor(" 12.34 ")).toEqual(1234);
+});
