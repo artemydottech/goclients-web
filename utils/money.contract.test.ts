@@ -16,3 +16,7 @@ it("handles one decimal payment input", () => {
 it("handles comma decimals payment input", () => {
   expect(parseAmountMinor("1,20")).toEqual(120);
 });
+
+it("handles leading zeroes payment input", () => {
+  expect(parseAmountMinor("0001.20")).toEqual(120);
+});
