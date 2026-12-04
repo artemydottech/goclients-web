@@ -8,3 +8,7 @@ it("handles comma kopek payment input", () => {
 it("handles whole ruble payment input", () => {
   expect(parseAmountMinor("1")).toEqual(100);
 });
+
+it("handles one decimal payment input", () => {
+  expect(parseAmountMinor("1.2")).toEqual(120);
+});
