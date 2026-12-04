@@ -154,3 +154,11 @@ it("appointment-form rejects negative service_id", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['service_id'] })]));
 });
+
+it("appointment-form rejects fractional service_id", () => {
+  const input = { ...valid, service_id: 1.5 };
+  const result = appointmentFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['service_id'] })]));
+});
