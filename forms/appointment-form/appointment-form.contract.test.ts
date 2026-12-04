@@ -194,3 +194,11 @@ it("appointment-form requires time offset", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['starts_at'] })]));
 });
+
+it("appointment-form rejects string confirmation", () => {
+  const input = { ...valid, isConfirmed: "true" };
+  const result = appointmentFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['isConfirmed'] })]));
+});
