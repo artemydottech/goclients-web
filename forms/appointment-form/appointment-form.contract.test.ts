@@ -178,3 +178,11 @@ it("appointment-form rejects null service_id", () => {
   if (result.success) throw new Error('Invalid input accepted');
   expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['service_id'] })]));
 });
+
+it("appointment-form rejects impossible booking date", () => {
+  const input = { ...valid, date: "2027-02-29" };
+  const result = appointmentFormSchema.safeParse(input);
+  expect(result.success).toBe(false);
+  if (result.success) throw new Error('Invalid input accepted');
+  expect(result.error.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: ['date'] })]));
+});
