@@ -56,3 +56,7 @@ it("handles numeric separator payment input", () => {
 it("handles group separator payment input", () => {
   expect(parseAmountMinor("1 000")).toEqual(null);
 });
+
+it("handles third decimal payment input", () => {
+  expect(parseAmountMinor("1.001")).toEqual(null);
+});
