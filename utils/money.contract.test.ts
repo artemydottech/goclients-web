@@ -28,3 +28,7 @@ it("handles outer whitespace payment input", () => {
 it("handles maximum safe amount payment input", () => {
   expect(parseAmountMinor("90071992547409.91")).toEqual(9007199254740991);
 });
+
+it("handles unsafe amount payment input", () => {
+  expect(parseAmountMinor("90071992547409.92")).toEqual(null);
+});
