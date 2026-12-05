@@ -76,3 +76,7 @@ it("handles non ASCII digits payment input", () => {
 it("handles empty amount payment input", () => {
   expect(parseAmountMinor("")).toEqual(null);
 });
+
+it("handles NaN amount payment input", () => {
+  expect(parseAmountMinor("NaN")).toEqual(null);
+});
