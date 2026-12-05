@@ -80,3 +80,7 @@ it("handles empty amount payment input", () => {
 it("handles NaN amount payment input", () => {
   expect(parseAmountMinor("NaN")).toEqual(null);
 });
+
+it("handles infinite amount payment input", () => {
+  expect(parseAmountMinor("Infinity")).toEqual(null);
+});
