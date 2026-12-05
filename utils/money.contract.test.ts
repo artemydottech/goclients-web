@@ -68,3 +68,7 @@ it("handles missing whole part payment input", () => {
 it("handles missing decimal part payment input", () => {
   expect(parseAmountMinor("1.")).toEqual(null);
 });
+
+it("handles non ASCII digits payment input", () => {
+  expect(parseAmountMinor("١٢")).toEqual(null);
+});
