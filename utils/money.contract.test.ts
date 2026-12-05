@@ -60,3 +60,7 @@ it("handles group separator payment input", () => {
 it("handles third decimal payment input", () => {
   expect(parseAmountMinor("1.001")).toEqual(null);
 });
+
+it("handles missing whole part payment input", () => {
+  expect(parseAmountMinor(".50")).toEqual(null);
+});
