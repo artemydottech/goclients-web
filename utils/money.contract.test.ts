@@ -32,3 +32,7 @@ it("handles maximum safe amount payment input", () => {
 it("handles unsafe amount payment input", () => {
   expect(parseAmountMinor("90071992547409.92")).toEqual(null);
 });
+
+it("handles zero decimals payment input", () => {
+  expect(parseAmountMinor("0.00")).toEqual(null);
+});
