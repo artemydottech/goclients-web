@@ -44,3 +44,7 @@ it("handles positive sign payment input", () => {
 it("handles negative kopek payment input", () => {
   expect(parseAmountMinor("-0.01")).toEqual(null);
 });
+
+it("handles exponent payment input", () => {
+  expect(parseAmountMinor("1e2")).toEqual(null);
+});
