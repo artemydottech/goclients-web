@@ -64,3 +64,7 @@ it("handles third decimal payment input", () => {
 it("handles missing whole part payment input", () => {
   expect(parseAmountMinor(".50")).toEqual(null);
 });
+
+it("handles missing decimal part payment input", () => {
+  expect(parseAmountMinor("1.")).toEqual(null);
+});
