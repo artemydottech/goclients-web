@@ -16,3 +16,7 @@ it("handles non leap century route date", () => {
 it("handles non leap year route date", () => {
   expect(parseDateParam("2026-02-29")).toEqual(null);
 });
+
+it("handles April overflow route date", () => {
+  expect(parseDateParam("2026-04-31")).toEqual(null);
+});
