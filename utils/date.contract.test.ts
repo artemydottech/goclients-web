@@ -44,3 +44,7 @@ it("handles day overflow route date", () => {
 it("handles unpadded month route date", () => {
   expect(parseDateParam("2026-1-01")).toEqual(null);
 });
+
+it("handles unpadded day route date", () => {
+  expect(parseDateParam("2026-01-1")).toEqual(null);
+});
