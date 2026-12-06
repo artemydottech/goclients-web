@@ -48,3 +48,7 @@ it("handles unpadded month route date", () => {
 it("handles unpadded day route date", () => {
   expect(parseDateParam("2026-01-1")).toEqual(null);
 });
+
+it("handles leading space route date", () => {
+  expect(parseDateParam(" 2026-01-01")).toEqual(null);
+});
