@@ -24,3 +24,7 @@ it("handles April overflow route date", () => {
 it("handles year end route date", () => {
   expect(parseDateParam("2026-12-31")).toEqual("2026-12-31");
 });
+
+it("handles zero month route date", () => {
+  expect(parseDateParam("2026-00-10")).toEqual(null);
+});
