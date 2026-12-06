@@ -52,3 +52,7 @@ it("handles unpadded day route date", () => {
 it("handles leading space route date", () => {
   expect(parseDateParam(" 2026-01-01")).toEqual(null);
 });
+
+it("handles timestamp instead of date route date", () => {
+  expect(parseDateParam("2026-01-01T00:00:00Z")).toEqual(null);
+});
