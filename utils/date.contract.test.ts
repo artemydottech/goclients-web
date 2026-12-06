@@ -4,3 +4,7 @@ import { parseDateParam } from './date';
 it("handles leap day route date", () => {
   expect(parseDateParam("2028-02-29")).toEqual("2028-02-29");
 });
+
+it("handles leap century route date", () => {
+  expect(parseDateParam("2000-02-29")).toEqual("2000-02-29");
+});
