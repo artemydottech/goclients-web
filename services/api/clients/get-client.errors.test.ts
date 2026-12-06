@@ -22,3 +22,12 @@ it('getClient uses neutral fallback for unavailable service', async () => {
     message: "Не удалось загрузить клиента",
   });
 });
+
+it('getClient handles transport failure', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(new Error('connection lost'));
+  await expect(getClient(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось загрузить клиента",
+  });
+});
