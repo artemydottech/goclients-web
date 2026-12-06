@@ -13,3 +13,12 @@ it('getClient keeps server validation details', async () => {
     message: "Не удалось загрузить клиента: operation rejected",
   });
 });
+
+it('getClient uses neutral fallback for unavailable service', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(buildAxiosError(503, { error: '' }));
+  await expect(getClient(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: 503,
+    message: "Не удалось загрузить клиента",
+  });
+});
