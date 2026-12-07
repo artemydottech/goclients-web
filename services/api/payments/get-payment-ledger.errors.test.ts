@@ -22,3 +22,12 @@ it('getPaymentLedger uses neutral fallback for unavailable service', async () =>
     message: "Не удалось загрузить оплаты",
   });
 });
+
+it('getPaymentLedger handles transport failure', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(new Error('connection lost'));
+  await expect(getPaymentLedger(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось загрузить оплаты",
+  });
+});
