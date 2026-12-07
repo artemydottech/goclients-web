@@ -13,3 +13,12 @@ it('getService keeps server validation details', async () => {
     message: "Не удалось загрузить услугу: operation rejected",
   });
 });
+
+it('getService uses neutral fallback for unavailable service', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(buildAxiosError(503, { error: '' }));
+  await expect(getService(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: 503,
+    message: "Не удалось загрузить услугу",
+  });
+});
