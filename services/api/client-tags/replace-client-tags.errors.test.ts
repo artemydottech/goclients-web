@@ -13,3 +13,12 @@ it('replaceClientTags keeps server validation details', async () => {
     message: "Не удалось сохранить теги: operation rejected",
   });
 });
+
+it('replaceClientTags uses neutral fallback for unavailable service', async () => {
+  vi.spyOn(api, 'put').mockRejectedValue(buildAxiosError(503, { error: '' }));
+  await expect(replaceClientTags({ id: 7, tags: ['vip'] })).rejects.toMatchObject({
+    name: 'ApiError',
+    status: 503,
+    message: "Не удалось сохранить теги",
+  });
+});
