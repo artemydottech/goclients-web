@@ -13,3 +13,12 @@ it('getPaymentLedger keeps server validation details', async () => {
     message: "Не удалось загрузить оплаты: operation rejected",
   });
 });
+
+it('getPaymentLedger uses neutral fallback for unavailable service', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(buildAxiosError(503, { error: '' }));
+  await expect(getPaymentLedger(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: 503,
+    message: "Не удалось загрузить оплаты",
+  });
+});
