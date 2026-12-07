@@ -13,3 +13,12 @@ it('getEmployee keeps server validation details', async () => {
     message: "Не удалось загрузить сотрудника: operation rejected",
   });
 });
+
+it('getEmployee uses neutral fallback for unavailable service', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(buildAxiosError(503, { error: '' }));
+  await expect(getEmployee(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: 503,
+    message: "Не удалось загрузить сотрудника",
+  });
+});
