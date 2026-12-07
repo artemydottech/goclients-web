@@ -22,3 +22,12 @@ it('getAppointment uses neutral fallback for unavailable service', async () => {
     message: "Не удалось загрузить запись",
   });
 });
+
+it('getAppointment handles transport failure', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(new Error('connection lost'));
+  await expect(getAppointment(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось загрузить запись",
+  });
+});
