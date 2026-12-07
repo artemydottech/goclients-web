@@ -1,0 +1,15 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import api from '@/services/api';
+import { buildAxiosError } from '@/services/api/test-utils';
+import { replaceClientTags } from '.';
+
+afterEach(() => vi.restoreAllMocks());
+
+it('replaceClientTags keeps server validation details', async () => {
+  vi.spyOn(api, 'put').mockRejectedValue(buildAxiosError(400, { error: '  operation rejected  ' }));
+  await expect(replaceClientTags({ id: 7, tags: ['vip'] })).rejects.toMatchObject({
+    name: 'ApiError',
+    status: 400,
+    message: "Не удалось сохранить теги: operation rejected",
+  });
+});
