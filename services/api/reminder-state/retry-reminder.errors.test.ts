@@ -22,3 +22,12 @@ it('retryReminder uses neutral fallback for unavailable service', async () => {
     message: "Не удалось вернуть напоминание в очередь",
   });
 });
+
+it('retryReminder handles transport failure', async () => {
+  vi.spyOn(api, 'post').mockRejectedValue(new Error('connection lost'));
+  await expect(retryReminder(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось вернуть напоминание в очередь",
+  });
+});
