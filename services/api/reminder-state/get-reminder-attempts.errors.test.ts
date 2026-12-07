@@ -22,3 +22,12 @@ it('getReminderAttempts uses neutral fallback for unavailable service', async ()
     message: "Не удалось загрузить попытки отправки",
   });
 });
+
+it('getReminderAttempts handles transport failure', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(new Error('connection lost'));
+  await expect(getReminderAttempts(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось загрузить попытки отправки",
+  });
+});
