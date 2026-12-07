@@ -22,3 +22,12 @@ it('mergeClient uses neutral fallback for unavailable service', async () => {
     message: "Не удалось объединить клиентов",
   });
 });
+
+it('mergeClient handles transport failure', async () => {
+  vi.spyOn(api, 'post').mockRejectedValue(new Error('connection lost'));
+  await expect(mergeClient({ id: 7, body: { target_id: 8 } })).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось объединить клиентов",
+  });
+});
