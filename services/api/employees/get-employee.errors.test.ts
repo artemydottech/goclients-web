@@ -22,3 +22,12 @@ it('getEmployee uses neutral fallback for unavailable service', async () => {
     message: "Не удалось загрузить сотрудника",
   });
 });
+
+it('getEmployee handles transport failure', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(new Error('connection lost'));
+  await expect(getEmployee(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось загрузить сотрудника",
+  });
+});
