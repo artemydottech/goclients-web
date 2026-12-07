@@ -13,3 +13,12 @@ it('retryReminder keeps server validation details', async () => {
     message: "Не удалось вернуть напоминание в очередь: operation rejected",
   });
 });
+
+it('retryReminder uses neutral fallback for unavailable service', async () => {
+  vi.spyOn(api, 'post').mockRejectedValue(buildAxiosError(503, { error: '' }));
+  await expect(retryReminder(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: 503,
+    message: "Не удалось вернуть напоминание в очередь",
+  });
+});
