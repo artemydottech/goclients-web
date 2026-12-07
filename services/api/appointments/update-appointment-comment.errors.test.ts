@@ -13,3 +13,12 @@ it('updateAppointmentComment keeps server validation details', async () => {
     message: "Не удалось сохранить комментарий: operation rejected",
   });
 });
+
+it('updateAppointmentComment uses neutral fallback for unavailable service', async () => {
+  vi.spyOn(api, 'put').mockRejectedValue(buildAxiosError(503, { error: '' }));
+  await expect(updateAppointmentComment({ id: 7, comment: 'retained' })).rejects.toMatchObject({
+    name: 'ApiError',
+    status: 503,
+    message: "Не удалось сохранить комментарий",
+  });
+});
