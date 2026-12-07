@@ -13,3 +13,12 @@ it('getBookingPolicy keeps server validation details', async () => {
     message: "Не удалось загрузить правила записи: operation rejected",
   });
 });
+
+it('getBookingPolicy uses neutral fallback for unavailable service', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(buildAxiosError(503, { error: '' }));
+  await expect(getBookingPolicy(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: 503,
+    message: "Не удалось загрузить правила записи",
+  });
+});
