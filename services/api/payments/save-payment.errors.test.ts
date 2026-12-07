@@ -22,3 +22,12 @@ it('savePayment uses neutral fallback for unavailable service', async () => {
     message: "Не удалось сохранить оплату или возврат",
   });
 });
+
+it('savePayment handles transport failure', async () => {
+  vi.spyOn(api, 'post').mockRejectedValue(new Error('connection lost'));
+  await expect(savePayment({ id: 7, body: { amount_minor: 100, method: 'cash' }, key: 'stable' })).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось сохранить оплату или возврат",
+  });
+});
