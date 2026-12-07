@@ -22,3 +22,12 @@ it('getCompany uses neutral fallback for unavailable service', async () => {
     message: "Не удалось загрузить компанию",
   });
 });
+
+it('getCompany handles transport failure', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(new Error('connection lost'));
+  await expect(getCompany(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось загрузить компанию",
+  });
+});
