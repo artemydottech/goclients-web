@@ -22,3 +22,12 @@ it('replaceClientTags uses neutral fallback for unavailable service', async () =
     message: "Не удалось сохранить теги",
   });
 });
+
+it('replaceClientTags handles transport failure', async () => {
+  vi.spyOn(api, 'put').mockRejectedValue(new Error('connection lost'));
+  await expect(replaceClientTags({ id: 7, tags: ['vip'] })).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось сохранить теги",
+  });
+});
