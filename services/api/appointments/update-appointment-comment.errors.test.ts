@@ -22,3 +22,12 @@ it('updateAppointmentComment uses neutral fallback for unavailable service', asy
     message: "Не удалось сохранить комментарий",
   });
 });
+
+it('updateAppointmentComment handles transport failure', async () => {
+  vi.spyOn(api, 'put').mockRejectedValue(new Error('connection lost'));
+  await expect(updateAppointmentComment({ id: 7, comment: 'retained' })).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось сохранить комментарий",
+  });
+});
