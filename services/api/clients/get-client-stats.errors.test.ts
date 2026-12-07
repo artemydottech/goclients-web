@@ -22,3 +22,12 @@ it('getClientStats uses neutral fallback for unavailable service', async () => {
     message: "Не удалось загрузить статистику клиента",
   });
 });
+
+it('getClientStats handles transport failure', async () => {
+  vi.spyOn(api, 'get').mockRejectedValue(new Error('connection lost'));
+  await expect(getClientStats(7)).rejects.toMatchObject({
+    name: 'ApiError',
+    status: null,
+    message: "Не удалось загрузить статистику клиента",
+  });
+});
